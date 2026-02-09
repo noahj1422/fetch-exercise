@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/gh/hankhank10/alpine-fetch@main/alpine-fetch.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Fetch Exercise</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="page2.html">Effectiveness of AI</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main x-data="apiComponent()" x-init="init()">
+        <div class="endpoint-container">
+            <h2>Random Quote</h2>
+            <div x-show="loadingRandomQuote" style="color: #666;">Loading quote...</div>
+            <p x-show="!loadingRandomQuote && randomQuote" x-text="randomQuote"></p>
+            <button @click="fetchRandomQuote()">Get New Quote</button>
+        </div>
+        
+        <div class="endpoint-container">
+            <h2>Random Fox</h2>
+            <div x-show="loadingFox" style="color: #666;">Loading fox...</div>
+            <img x-show="!loadingFox && foxImage" :src="foxImage" alt="Random Fox Image">
+            <button @click="fetchFoxImage()">Get Another Fox</button>
+        </div>
+        
+        <p x-show="error" style="color: red; position: absolute; top: 20px; right: 20px;" x-text="error"></p>
+    </main>
+    <footer></footer>
+    <script src="script.js"></script>
+</body>
+</html>
